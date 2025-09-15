@@ -16,7 +16,7 @@ interface VideoPlayerProps {
 }
 
 const VideoPlayer = ({ videos, currentVideoIndex, onVideoChange }: VideoPlayerProps) => {
-  const currentVideo = videos[currentVideoIndex];
+  const currentVideo = videos?.[currentVideoIndex];
 
   const nextVideo = () => {
     if (currentVideoIndex < videos.length - 1) {
@@ -29,6 +29,20 @@ const VideoPlayer = ({ videos, currentVideoIndex, onVideoChange }: VideoPlayerPr
       onVideoChange(currentVideoIndex - 1);
     }
   };
+
+  // Show loading if no video or videos array is empty
+  if (!videos || videos.length === 0 || !currentVideo) {
+    return (
+      <div className="w-full">
+        <div className="aspect-video w-full bg-muted rounded-lg flex items-center justify-center">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-2"></div>
+            <p className="text-muted-foreground">ভিডিও লোড হচ্ছে...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full">
@@ -78,7 +92,7 @@ const VideoPlayer = ({ videos, currentVideoIndex, onVideoChange }: VideoPlayerPr
 
       {/* Current Video Title */}
       <div className="mt-4 p-4 bg-muted rounded-lg">
-        <h2 className="text-lg font-semibold">{currentVideo.title}</h2>
+        <h2 className="text-lg font-semibold">{currentVideo?.title}</h2>
       </div>
     </div>
   );
